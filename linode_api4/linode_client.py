@@ -914,7 +914,8 @@ class LinodeClient:
         return self._api_call(*args, method=self.session.post, **kwargs)
 
     def put(self, *args, **kwargs):
-        return self._api_call(*args, method=self.session.put, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
     def delete(self, *args, **kwargs):
         return self._api_call(*args, method=self.session.delete, **kwargs)

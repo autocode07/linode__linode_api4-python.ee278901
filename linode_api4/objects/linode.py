@@ -211,7 +211,7 @@ class Config(DerivedBase):
         self._set('devices', MappedObject(**devices))
 
 
-class Instance(Base):
+class Instance():
     api_endpoint = '/linode/instances/{id}'
     properties = {
         'id': Property(identifier=True, filterable=True),
