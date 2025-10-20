@@ -566,20 +566,17 @@ class Instance(Base):
         :returns: The new IPAddress
         :rtype: IPAddress
         """
-        result = self._client.post(
-            "{}/ips".format(Instance.api_endpoint),
-            model=self,
+        from linodelite.objects import IPAddress
+    
+        resp = self._client.post(
+            '/linode/instances/{}/ips'.format(self.id),
             data={
-                "type": "ipv4",
-                "public": public,
-            })
-
-        if not 'address' in result:
-            raise UnexpectedResponseError('Unexpected response allocating IP!',
-                                          json=result)
-
-        i = IPAddress(self._client, result['address'], result)
-        return i
+                'type': 'ipv4',
+                'public': public
+            }
+        )
+    
+        return IPAddress(self._client, resp['address'], resp)
 
     def rebuild(self, image, root_pass=None, authorized_keys=None, **kwargs):
         """
