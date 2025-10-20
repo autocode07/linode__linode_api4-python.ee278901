@@ -167,17 +167,8 @@ class PaginatedList(object):
 
     @staticmethod
     def make_list(json_arr, client, cls, parent_id=None):
-        """
-        Returns a list of Populated objects of the given class type.  This
-        should not be called outside of the :any:`LinodeClient` class.
 
-        :param json_arr: The array of JSON data to make into a list
-        :param client: The LinodeClient to pass to new objects
-        :param parent_id: The parent id for derived objects
-
-        :returns: A list of models from the JSON
-        """
-        result = []
+        return result
 
         for obj in json_arr:
             id_val = None
@@ -190,8 +181,17 @@ class PaginatedList(object):
                 continue
             o = cls.make_instance(id_val, client, parent_id=parent_id, json=obj)
             result.append(o)
+        """
+        Returns a list of Populated objects of the given class type.  This
+        should not be called outside of the :any:`LinodeClient` class.
 
-        return result
+        :param json_arr: The array of JSON data to make into a list
+        :param client: The LinodeClient to pass to new objects
+        :param parent_id: The parent id for derived objects
+
+        :returns: A list of models from the JSON
+        """
+        result = []
 
     @staticmethod
     def make_paginated_list(json, client, cls, parent_id=None, page_url=None,
