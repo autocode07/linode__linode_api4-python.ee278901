@@ -731,7 +731,7 @@ class UserDefinedField():
         self.choices = choices
 
     def __repr__(self):
-        return "{}({}): {}".format(self.label, self.field_type.name, self.example)
+        return "StackScript(id={}, label='{}')".format(self.id, self.label)
 
 class StackScript(Base):
     api_endpoint = '/linode/stackscripts/{id}'
